@@ -2619,8 +2619,8 @@
     };
 
     function getSupabaseConfig() {
-      const url = 'https://wystnpfbxagvvqtfpocj.supabase.co',
-      const key = 'sb_publishable_OwfrIHeREm1_X6LEHqPQwQ_vujsCR8X',
+      const url = (SUPABASE_CONFIG.url || '').replace(/\/+$/, '');
+      const key = (SUPABASE_CONFIG.anonKey || '').trim();
       if (!url || url.includes('PROYEK_ANDA') || !key || key.includes('GANTI_ANON')) {
         throw new Error('Konfigurasi SUPABASE_CONFIG di index.html belum diisi dengan Project URL dan Anon Key Supabase Anda.');
       }
